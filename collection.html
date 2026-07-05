@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Watchlist — Nastlix</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🎞️ NAS<span>TLIX</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Live Gallery</a></li>
+          <li class="nav-item"><a class="nav-link active" href="collection.html">My Watchlist</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sprocket-strip" aria-hidden="true"></div>
+
+  <main class="section">
+    <div class="container">
+      <p class="eyebrow">Hand-curated · 18 films</p>
+      <h1 style="font-family:'Inter',sans-serif; letter-spacing:normal; font-size:1.9rem; margin-bottom:0.4rem;">My Watchlist</h1>
+      <p style="color:var(--muted); margin-bottom:2rem; max-width:640px;">
+        Every title below is a film I've actually watched — no API, no filler text.
+        Tap a ticket to see why it made the list. Filter by genre, or resize your
+        browser to watch the grid fold from 3 columns down to 1.
+      </p>
+
+      <!-- Genre filter (JS-populated) -->
+      <div class="genre-filter"></div>
+
+      <!--
+        UNIQUE UI REQUIREMENT: responsive 3-column Flexbox gallery.
+        See css/style.css `.ticket-grid` / `.ticket-card` for the
+        implementation, and js/collection.js for the render logic.
+      -->
+      <div class="ticket-grid"></div>
+    </div>
+  </main>
+
+  <!-- Shared detail modal -->
+  <div id="movieModal" class="modal-custom" aria-hidden="true">
+    <div class="modal-content">
+      <span id="closeBtn" aria-label="Close">&times;</span>
+      <img id="modalImg" src="" alt="" style="display:none;">
+      <h2 id="modalTitle"></h2>
+      <p id="modalMeta"></p>
+      <p id="modalOverview"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Nastlix — a Full Stack Development final project · Lebanese University, Faculty of Engineering</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/collection.js"></script>
+</body>
+</html>

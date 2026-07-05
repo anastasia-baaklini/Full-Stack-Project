@@ -1,0 +1,575 @@
+/* =================================================================
+   NASTLIX — hand-written CSS3
+   Design language: a late-night film marquee. Deep charcoal-navy
+   backdrop, marquee-bulb gold as the hero accent, velvet-curtain
+   red as a rare highlight. Sprocket-hole strips and torn-ticket
+   card edges are the site's signature motif.
+   ================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #0b0e14;
+  --bg-elevated: #12161f;
+  --surface: #171c27;
+  --border: rgba(227, 178, 60, 0.16);
+
+  --gold: #e3b23c;
+  --gold-dim: #a9822c;
+  --crimson: #c1443a;
+  --green: #4f8a6d;
+  --blue: #4c7ea3;
+
+  --cream: #f3efe3;
+  --muted: #8b92a3;
+
+  --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --radius: 10px;
+  --container: 1140px;
+}
+
+/* ---------- Reset & base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  color: var(--cream);
+  margin: 0 0 0.4em;
+}
+
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--cream); }
+
+img { max-width: 100%; display: block; }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.section { padding: 4rem 0; }
+.section--tight { padding: 2.5rem 0; }
+
+/* ---------- Sprocket strip (signature motif) ---------- */
+.sprocket-strip {
+  height: 18px;
+  background-image: radial-gradient(circle, var(--bg) 4px, transparent 4.5px);
+  background-size: 28px 18px;
+  background-position: 14px center;
+  background-color: var(--gold-dim);
+  opacity: 0.55;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background: rgba(11, 14, 20, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+.navbar-brand {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  color: var(--gold) !important;
+}
+
+.navbar-brand span { color: var(--cream); }
+
+.navbar-nav {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  color: var(--muted) !important;
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0 !important;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--cream) !important;
+  border-bottom-color: var(--gold);
+}
+
+.navbar-toggler {
+  border-color: var(--border) !important;
+}
+
+/* ---------- Hero (marquee) ---------- */
+.hero {
+  position: relative;
+  padding: 5rem 0 4rem;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, rgba(227, 178, 60, 0.12), transparent 60%),
+    linear-gradient(180deg, var(--bg-elevated), var(--bg));
+  overflow: hidden;
+}
+
+.hero__title {
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  color: var(--gold);
+  text-shadow: 0 0 24px rgba(227, 178, 60, 0.35);
+  margin-bottom: 0.2em;
+}
+
+.hero__title span { color: var(--cream); text-shadow: none; }
+
+.hero__lead {
+  max-width: 560px;
+  margin: 0 auto 1.75rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  font-weight: 600;
+  padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover { transform: translateY(-2px); }
+
+.btn--primary {
+  background: var(--gold);
+  color: #1a1300;
+  box-shadow: 0 6px 20px rgba(227, 178, 60, 0.25);
+}
+.btn--primary:hover { color: #1a1300; box-shadow: 0 10px 24px rgba(227, 178, 60, 0.35); }
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--cream);
+}
+.btn--ghost:hover { color: var(--cream); border-color: var(--gold); }
+
+/* ---------- Info / pillar cards (Home) ---------- */
+.pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.pillar {
+  flex: 1 1 260px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.pillar__icon { font-size: 1.8rem; }
+
+.pillar h3 { font-size: 1.2rem; margin: 0.6rem 0 0.4rem; letter-spacing: normal; font-family: var(--font-body); font-weight: 700; }
+
+.pillar p { color: var(--muted); font-size: 0.92rem; margin: 0 0 1rem; }
+
+/* ---------- Gallery (API page) ---------- */
+.gallery-controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.gallery-controls input,
+.gallery-controls select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--cream);
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.gallery-controls input { flex: 2 1 260px; }
+.gallery-controls select { flex: 1 1 160px; }
+
+.gallery-controls input:focus,
+.gallery-controls select:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.demo-notice {
+  display: none;
+  background: rgba(227, 178, 60, 0.1);
+  border: 1px solid var(--border);
+  color: var(--gold);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  margin-bottom: 1.5rem;
+}
+
+#status {
+  display: none;
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--muted);
+}
+#status[data-type="error"] { color: var(--crimson); }
+
+.gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.movie-card {
+  flex: 1 1 calc(25% - 1.5rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+}
+
+.movie-card__poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  background: var(--bg-elevated);
+}
+
+.movie-card__poster img { width: 100%; height: 100%; object-fit: cover; }
+
+.movie-card__poster--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--gold-dim);
+}
+
+.movie-card__rating {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: rgba(11, 14, 20, 0.85);
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+}
+
+.movie-card__title {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: normal;
+  padding: 0.75rem 0.85rem;
+  margin: 0;
+}
+
+.load-more { text-align: center; margin-top: 2.5rem; }
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  width: 100%;
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+}
+.empty-state__ticket { font-size: 2.2rem; display: block; margin-bottom: 0.75rem; }
+
+/* =================================================================
+   UNIQUE UI REQUIREMENT — Anastasia Baaklini
+   "Responsive 3-column layout using Flexbox for a gallery"
+   `.ticket-grid` is the container; `.ticket-card` is each item.
+   Desktop: 3 columns · Tablet: 2 columns · Mobile: 1 column.
+   Achieved purely with flex-basis changes in media queries below —
+   no CSS Grid, no Bootstrap grid classes.
+   ================================================================= */
+.genre-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.genre-filter__btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.genre-filter__btn:hover { color: var(--cream); }
+
+.genre-filter__btn.is-active {
+  background: var(--gold);
+  color: #1a1300;
+  border-color: var(--gold);
+}
+
+.ticket-grid {
+  display: flex;          /* Flexbox container — required technique */
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+
+.ticket-card {
+  flex: 1 1 calc(33.333% - 1.75rem); /* 3 columns on desktop */
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ticket-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+/* torn-ticket perforation between stub and body */
+.ticket-card::after {
+  content: "";
+  position: absolute;
+  left: 84px;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 2px dashed rgba(11, 14, 20, 0.6);
+}
+.ticket-card::before {
+  content: "";
+  position: absolute;
+  left: 84px;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  background: var(--bg);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.ticket-card__stub {
+  flex: 0 0 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ticket-card--blue .ticket-card__stub { background: var(--blue); }
+.ticket-card--amber .ticket-card__stub { background: var(--gold-dim); }
+.ticket-card--crimson .ticket-card__stub { background: var(--crimson); }
+.ticket-card--green .ticket-card__stub { background: var(--green); }
+
+.ticket-card__initial {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: rgba(11, 14, 20, 0.7);
+}
+
+.ticket-card__body {
+  padding: 1rem 1.1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.ticket-card__body h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: normal;
+  margin-bottom: 0.25rem;
+}
+
+.ticket-card__meta { color: var(--muted); font-size: 0.82rem; margin: 0 0 0.5rem; }
+
+.ticket-card__genre {
+  display: inline-block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  border: 1px solid var(--border);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+/* ---------- Modal ---------- */
+.modal-custom {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 8, 12, 0.85);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.modal-custom.is-open { display: flex; }
+
+.modal-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.modal-content img { border-radius: 8px; margin-bottom: 1rem; }
+
+#closeBtn {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  font-size: 1.5rem;
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 1;
+}
+#closeBtn:hover { color: var(--cream); }
+
+#modalMeta { color: var(--gold); font-size: 0.85rem; margin: 0 0 0.75rem; }
+#modalOverview { color: var(--muted); font-size: 0.92rem; }
+
+/* ---------- About page ---------- */
+.about-grid {
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.about-photo {
+  flex: 0 0 220px;
+  height: 220px;
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, var(--gold-dim), var(--crimson));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: rgba(11, 14, 20, 0.6);
+}
+
+.about-copy { flex: 1 1 340px; color: var(--muted); }
+.about-copy h1 { color: var(--cream); }
+.about-copy strong { color: var(--cream); }
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.tech-tags span {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--cream);
+  font-size: 0.8rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* =================================================================
+   RESPONSIVE BREAKPOINTS
+   ================================================================= */
+@media (max-width: 992px) {
+  .movie-card { flex-basis: calc(33.333% - 1.5rem); }
+  .ticket-card { flex-basis: calc(50% - 1.75rem); } /* 2 columns — tablet */
+}
+
+@media (max-width: 768px) {
+  .navbar-nav { gap: 1.1rem; }
+  .movie-card { flex-basis: calc(50% - 1.5rem); }
+  .about-grid { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .hero { padding: 3.5rem 0 3rem; }
+  .movie-card { flex-basis: 100%; }
+  .ticket-card { flex-basis: 100%; } /* 1 column — mobile */
+  .gallery-controls input,
+  .gallery-controls select { flex-basis: 100%; }
+}
