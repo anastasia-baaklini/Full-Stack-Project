@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Gallery — Nastlix</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🎞️ NAS<span>TLIX</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="gallery.html">Live Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="collection.html">My Watchlist</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sprocket-strip" aria-hidden="true"></div>
+
+  <main class="section">
+    <div class="container">
+      <p class="eyebrow">Live from OMDb</p>
+      <h1 style="font-family:'Inter',sans-serif; letter-spacing:normal; font-size:1.9rem; margin-bottom:0.4rem;">What's trending right now</h1>
+      <p style="color:var(--muted); margin-bottom:2rem;">Fetched live from the Open Movie Database. Search by title or filter by minimum rating.</p>
+
+      <!-- API key not configured yet -> friendly notice instead of a broken page -->
+      <div id="demoNotice" class="demo-notice">
+        Showing demo data. Add your free OMDb API key in <code>js/gallery.js</code> (the <code>OMDB_API_KEY</code> constant) to fetch live results.
+      </div>
+
+      <!-- Search + filter controls -->
+      <div class="gallery-controls">
+        <label class="visually-hidden" for="searchInput">Search movies</label>
+        <input type="text" id="searchInput" placeholder="Search movies by title…">
+
+        <label class="visually-hidden" for="ratingFilter">Filter by rating</label>
+        <select id="ratingFilter">
+          <option value="0">All ratings</option>
+          <option value="8">8+ rating</option>
+          <option value="7">7+ rating</option>
+          <option value="6">6+ rating</option>
+        </select>
+      </div>
+
+      <!-- Loading / error state -->
+      <div id="status"></div>
+
+      <!-- Results grid (Flexbox layout) -->
+      <div class="gallery-grid"></div>
+
+      <div class="load-more">
+        <button id="loadMoreBtn" class="btn btn--ghost" style="display:none;">Load more</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared detail modal -->
+  <div id="movieModal" class="modal-custom" aria-hidden="true">
+    <div class="modal-content">
+      <span id="closeBtn" aria-label="Close">&times;</span>
+      <img id="modalImg" src="" alt="">
+      <h2 id="modalTitle"></h2>
+      <p id="modalMeta"></p>
+      <p id="modalOverview"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Nastlix — a Full Stack Development final project · Lebanese University, Faculty of Engineering</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>
